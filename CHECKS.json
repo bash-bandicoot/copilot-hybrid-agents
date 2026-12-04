@@ -1,0 +1,78 @@
+{
+  "CheckedAt": "2026-12-04T03:58:23.9247367+00:00",
+  "Passed": true,
+  "PowerShellVersion": "7.6.9",
+  "Checks": [
+    {
+      "Name": "Public-content static scan",
+      "Passed": true,
+      "Scope": "Candidate tree only; no private path snapshots, identifiers, forbidden prose names or unsupported external hosts detected. Human release review remains required."
+    },
+    {
+      "Name": "PowerShell syntax and relative documentation links",
+      "Passed": true
+    },
+    {
+      "Name": "Profile identity and model ID",
+      "Passed": true,
+      "Scope": "Three App IDs and the exact native provider-qualified model ID preserved; no routing inference from names."
+    },
+    {
+      "Name": "Owner-selected MIT license",
+      "Passed": true,
+      "Scope": "Original recipes, scripts, tests and associated documentation only; no third-party implementation or weights bundled."
+    },
+    {
+      "Name": "Sanitized source evidence and candidate boundary",
+      "Passed": true,
+      "Scope": "Owner-reviewed counts reconcile; soft budget failure and tool/inference errors remain separate; no raw identity/text fields."
+    },
+    {
+      "Name": "DryRun creates no files or directories",
+      "Passed": true
+    },
+    {
+      "Name": "WhatIf creates no files or directories",
+      "Passed": true
+    },
+    {
+      "Name": "Exactly three UTF-8 profiles; instruction, model and tool invariants retained",
+      "Passed": true
+    },
+    {
+      "Name": "Reinstall refuses collisions and preserves all existing hashes",
+      "Passed": true
+    },
+    {
+      "Name": "One existing target prevents all profile writes",
+      "Passed": true
+    },
+    {
+      "Name": "Custom provider-qualified model alters only worker model fields; git-file marker supported",
+      "Passed": true
+    },
+    {
+      "Name": "Malformed and multiline model IDs rejected before writes",
+      "Passed": true
+    },
+    {
+      "Name": "Missing checkout marker rejected without writes",
+      "Passed": true
+    },
+    {
+      "Name": "Non-directory parent rejected without replacement",
+      "Passed": true
+    }
+  ],
+  "NativeAppExecutionByTheseChecks": false,
+  "SourceProfileBoundedRepairValidation": "Passed task-specific suite; see sanitized evidence",
+  "GeneralizedCandidateNativeEndToEndValidation": "Not performed",
+  "OriginalProfilesOrExperimentArtifactsModified": false,
+  "CandidatePublished": false,
+  "License": "MIT; copyright (c) 2026 Kirill Kogan; original authored package only",
+  "Limits": [
+    "Static and fixture checks do not prove client field support, actual routing, complete feature correctness, performance, cost, or hardware availability.",
+    "Source-profile bounded repair observations do not constitute a new end-to-end model validation of this generalized candidate.",
+    "Only authored profiles/scripts/docs and sanitized aggregate evidence are included; no third-party implementation or binaries bundled."
+  ]
+}

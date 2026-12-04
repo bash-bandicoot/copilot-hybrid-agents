@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "scope": "One source-profile native App repair workflow; aggregate observations only.",
+  "target": {
+    "project": "Himmelblau",
+    "public_repository": "https://github.com/himmelblau-idm/himmelblau",
+    "acceptance_scope": "Bounded repair acceptance suite, not certification of the whole project."
+  },
+  "source_profile_repair": {
+    "functional_acceptance": "passed bounded suite",
+    "validation": {
+      "rust_tests_passed": 88,
+      "installer_fixture_cases_passed": 33,
+      "nix_modes_checked": 2,
+      "cli_cases_passed": 7,
+      "counting_note": "These are separate validation categories; do not add them into one test total."
+    },
+    "active_root_seconds": 1238.39,
+    "active_root_display": "20m 38.390s",
+    "time_boundary": "Active root workflow time for the repair phase; independent review usage and operator gaps are outside this value.",
+    "model_calls": {
+      "total": 109,
+      "resolved_hosted": {
+        "model": "GPT-6 Luna",
+        "calls": 82
+      },
+      "resolved_local_reader": {
+        "model": "MAI Code 1.1 Flash (on device)",
+        "calls": 26
+      },
+      "unresolved_compaction_calls": 1,
+      "repair_editor_calls": 0,
+      "classification_note": "Unresolved actual models remain unresolved. A requested model or role name is not a serving-model observation."
+    },
+    "reader_budget": {
+      "requested_tool_maximum": 12,
+      "observed_descendant_tools": 25,
+      "by_tool": {
+        "grep": 13,
+        "view": 12
+      },
+      "tool_instruction_followed": false,
+      "hard_tool_quota_present": false,
+      "word_budget": 500,
+      "visible_final_answer_words": 217,
+      "word_budget_followed": true,
+      "word_count_scope": "Whitespace-separated words in the final visible answer; no answer or reasoning text included.",
+      "route_note": "Required model selection was observed independently of instruction-budget compliance."
+    },
+    "errors": {
+      "tool_execution": 4,
+      "inference": 0,
+      "tool_breakdown": [
+        {
+          "role": "local reader",
+          "tool": "grep",
+          "errors": 1
+        },
+        {
+          "role": "local reader",
+          "tool": "view",
+          "errors": 1
+        },
+        {
+          "role": "hosted parent",
+          "tool": "apply_patch",
+          "errors": 2
+        }
+      ],
+      "interpretation": "Zero inference errors does not mean all tool operations succeeded."
+    }
+  },
+  "initial_generation_context_only": {
+    "resolved_local_reader_calls": 41,
+    "resolved_local_editor_calls": 24,
+    "unresolved_failed_editor_calls": 1,
+    "scope": "Partial role context for the earlier generation phase, excluded from all repair counters above. Actual model of the failed unresolved editor call is not established."
+  },
+  "generalized_candidate": {
+    "fixture_and_static_checks": "recorded in CHECKS.json",
+    "new_native_end_to_end_model_validation": "not performed",
+    "relationship": "Generalized configuration recipes derived from the observed source profiles; not the identical end-to-end run."
+  },
+  "claim_limits": [
+    "Task-specific observations do not establish general quality, speed, savings or hardware availability.",
+    "Model pinning and verified local routing did not enforce the stated soft tool budget.",
+    "These recipes do not reproduce runtime-bounded orchestration merely by writing limits in prompts.",
+    "No inference/tool text, private identifiers, machine paths, raw telemetry, project patches, client binaries or weights are included."
+  ]
+}
