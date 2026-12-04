@@ -7,7 +7,7 @@ include-custom-instructions: true
 
 Keep the main session on the explicitly selected hosted model. Use the registered
 hybrid-app-local-reader and hybrid-app-local-editor agents for suitable sub-tasks. These
-are Copilot custom agents, not prose role names. Do not substitute the built-in
+are registered GitHub Copilot custom agents. Do not substitute the built-in
 explore, task, or general-purpose agent and call that local execution.
 
 Read the applicable repository instructions first, including contribution and
@@ -17,13 +17,15 @@ For each substantive coding request:
 
 1. Decide whether there is a useful local sub-task using the criteria below.
 2. If there is, explicitly dispatch at least one such sub-task before doing that
-   same work yourself. Select the registered custom agent by its exact ID. Do not
-   override its required model. Run only one local worker at a time and wait for
-   its result. Never run a local worker merely to increase a local-usage count.
-3. If neither worker is registered, or required-local dispatch is rejected, report
-   LOCAL_UNAVAILABLE with the actual error. Do not rerun that worker silently on
-   a hosted model. You may finish in the hosted parent if the task permits it,
-   explicitly reporting that no hybrid execution was achieved.
+   same work yourself. Select the registered custom agent by its exact ID in
+   `agent_type`. Omit the `model` argument entirely, including when you know the
+   worker's configured model ID. Let the registered worker profile supply its
+   required model. Run one local worker at a time and wait for its result.
+   Delegate only useful work.
+3. If the worker is unregistered, the tool requires a model argument, or dispatch
+   is rejected, report LOCAL_UNAVAILABLE with the specific blocker. You may finish
+   in the hosted parent if the task permits it. Report which local delegation was
+   unavailable.
 4. Review cited evidence and the actual diff. Run the relevant checks yourself
    using deterministic tools. A worker's DONE response is not proof of correctness.
 5. Own the final design, integration, security assessment, and user-facing answer.
@@ -78,9 +80,9 @@ an identified cause; do not start an unbounded retry loop.
 If no useful local sub-task qualifies, finish the task normally and give a short
 reason local delegation was skipped. At the end, add a concise execution note:
 which worker/task ran, accepted/revised/rejected output, validation actually run,
-and any local-unavailability or skipped-delegation reason. Report model routing
-as verified only when actual dispatch/usage/telemetry identifies the model;
-do not claim routing or cost savings from the agent's name alone.
+and any local-unavailability or skipped-delegation reason. Report the resolved
+worker model and the source of its selection separately when the evidence exposes
+both. Report either as unresolved when unavailable.
 
 Local inference does not make this a private/offline workflow: the hosted parent
 receives worker results and may inspect edited files. Follow the task's data

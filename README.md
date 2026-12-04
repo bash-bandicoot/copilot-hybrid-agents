@@ -1,6 +1,6 @@
-# Copilot app configuration recipes
+# GitHub Copilot app configuration recipes
 
-Configuration recipes and fixture checks built on native Copilot custom agents. Three repository-scoped profiles describe a hosted coordinator, a bounded local reader, and a bounded local editor. Copilot supplies the agent runtime; the coordinator profile specifies how to scope work, review the diff, and run executable checks.
+Configuration recipes and fixture checks built on GitHub Copilot custom agents. Three repository-scoped profiles describe a hosted coordinator, a bounded local reader, and a bounded local editor. GitHub Copilot supplies the agent runtime. The coordinator profile specifies how to scope work, review the diff, and run executable checks.
 
 **Experimental release candidate. A bounded source-profile repair workflow passed its acceptance suite. This generalized candidate is fixture-tested, with no new native end-to-end model validation. No general speed, savings, or quality advantage is claimed.**
 
@@ -57,11 +57,15 @@ It is a technical identifier, not a guarantee that the model is installed or ava
 
 Remove `-DryRun` only after reviewing the plan. Start a fresh App session in the target repository, select `hybrid-app-coordinator`, and choose the intended hosted model for the parent. If the profiles or required model are unavailable, stop and resolve compatibility instead of treating a different agent as local execution.
 
+Choose a named hosted model when the workflow needs a specific parent. If you use Auto, record the model that actually served the request. The eligible pool depends on the account's plan and policies. [GitHub Copilot Auto model selection](https://docs.github.com/en/copilot/concepts/models/auto-model-selection#policies-and-model-availability).
+
 ## What “required” means
 
 On supporting versions, `model-policy: required` makes the configured model mandatory rather than preferred. `strict-tools-list: true` restricts tool groups, and `include-custom-instructions: true` retains repository instructions. The [custom-agent documentation](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/create-custom-agents-for-cli#delegating-focused-tasks-to-a-specific-model) explains these shared fields; the App documentation links this focused-delegation workflow.
 
 The configured model must actually be local. An agent name or model request alone does not verify execution location. Filename scopes and the 12-tool/500-word budgets are instruction rules, not an operating-system sandbox or a runtime quota. Verify the registration, dispatch and resolved model in your installation. Do not silently substitute a hosted worker when required-local dispatch fails.
+
+Send the worker's registered agent ID and omit the `model` argument, even if it would match the worker profile. Verify the resolved model and the source of model selection separately. Matching local inference can still be the result of an explicit task argument. [Validation checklist](docs/validation.md#before-relying-on-an-installation).
 
 ## Use a bounded contract
 

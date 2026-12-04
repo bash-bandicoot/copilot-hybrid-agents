@@ -40,9 +40,15 @@ HydraFusion's documented runtime-bounded execution is a different mechanism from
 
 No App or model is started by the candidate checks. Passing them does not verify client support for a frontmatter field or runtime routing. This generalized candidate has not received a new native end-to-end model validation; the source-profile acceptance does not establish its conformance.
 
+## Later source-profile observations
+
+Two native-app runs of the Himmelblau task resolved deliberately delegated inference to on-device workers. The local MAI reader used 19 tools. The local Flint reader used 32 tools, and the Flint editor used 73. Each worker had a requested budget of 12. The Flint editor's configuration edits survived in the frozen patch. The resulting hybrid patches both failed their locked Ubuntu build, so successful routing and editing established only those particular steps.
+
+The parent sent the same explicit model ID as the registered profile in all three dispatches. The revised recipe requests that the parent omit this argument. That change is covered by the static package checks. Verify the actual selection source on your client with a short task before depending on the profile pin.
+
 ## Before relying on an installation
 
-Confirm that all three agents load in a fresh App session. Delegate one small, checkable reader task and inspect the resolved worker model through supported dispatch or usage information. Test one approved mechanical edit in a disposable checkout, then review the diff and run its deterministic checks in the parent.
+Confirm that all three agents load in a fresh GitHub Copilot app session. Delegate one small, checkable reader task by registered agent ID with `model` omitted. Inspect the resolved worker model and the source of its selection through dispatch or usage information. When the client exposes a task-argument override, record it as such even if the resolved model matches the registered profile. If the client exposes only the resolved model, report the selection source as unknown. Test one approved mechanical edit in a disposable checkout, then review the diff and run its deterministic checks in the parent.
 
 If required-local selection is rejected, report it and stop that worker. If actual routing is unresolved, leave it unresolved. Tool and file permissions remain subject to the client and repository configuration; a prompt whitelist is not a sandbox.
 
